@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "policy",
+  "type": "object",
+  "properties": {
+    "disabled_rules": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "task_type_allowed",
+          "task_type_in_cluster",
+          "task_index_in_range",
+          "single_chief",
+          "no_master_role",
+          "unique_addresses",
+          "cluster_addresses_agree",
+          "role_counts_agree",
+          "primary_pool_single_replica",
+          "node_count_agrees",
+          "processes_per_node_agrees",
+          "accelerators_agree",
+          "world_size_matches",
+          "processes_within_accelerators",
+          "no_idle_accelerators",
+          "one_launcher_per_node",
+          "global_batch_divisible",
+          "batch_sizes_consistent",
+          "strategy_agrees",
+          "strategy_fits_cluster",
+          "dataset_distributed"
+        ]
+      }
+    },
+    "required_rules": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "task_type_allowed",
+          "task_type_in_cluster",
+          "task_index_in_range",
+          "single_chief",
+          "no_master_role",
+          "unique_addresses",
+          "cluster_addresses_agree",
+          "role_counts_agree",
+          "primary_pool_single_replica",
+          "node_count_agrees",
+          "processes_per_node_agrees",
+          "accelerators_agree",
+          "world_size_matches",
+          "processes_within_accelerators",
+          "no_idle_accelerators",
+          "one_launcher_per_node",
+          "global_batch_divisible",
+          "batch_sizes_consistent",
+          "strategy_agrees",
+          "strategy_fits_cluster",
+          "dataset_distributed"
+        ]
+      }
+    },
+    "severity": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "task_type_allowed",
+          "task_type_in_cluster",
+          "task_index_in_range",
+          "single_chief",
+          "no_master_role",
+          "unique_addresses",
+          "cluster_addresses_agree",
+          "role_counts_agree",
+          "primary_pool_single_replica",
+          "node_count_agrees",
+          "processes_per_node_agrees",
+          "accelerators_agree",
+          "world_size_matches",
+          "processes_within_accelerators",
+          "no_idle_accelerators",
+          "one_launcher_per_node",
+          "global_batch_divisible",
+          "batch_sizes_consistent",
+          "strategy_agrees",
+          "strategy_fits_cluster",
+          "dataset_distributed"
+        ]
+      },
+      "additionalProperties": {
+        "enum": [
+          "error",
+          "warning"
+        ]
+      }
+    },
+    "additional_task_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "world_size_formula": {
+      "type": "string",
+      "maxLength": 200
+    }
+  },
+  "additionalProperties": false
+}

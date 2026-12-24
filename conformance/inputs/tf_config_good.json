@@ -1,0 +1,16 @@
+{
+  "cluster": {
+    "chief": [
+      "host-a:2222"
+    ],
+    "worker": [
+      "host-b:2222",
+      "host-c:2222",
+      "host-d:2222"
+    ]
+  },
+  "task": {
+    "type": "worker",
+    "index": 1
+  }
+}

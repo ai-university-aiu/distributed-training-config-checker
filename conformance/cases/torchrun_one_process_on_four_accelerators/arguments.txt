@@ -1,0 +1,7 @@
+check
+--input
+conformance/inputs/job_spec.json
+--input
+conformance/inputs/torchrun_one_process.sh
+--output_format
+text

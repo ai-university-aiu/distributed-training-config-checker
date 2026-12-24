@@ -1,0 +1,6 @@
+{
+  "severity": {
+    "no_idle_accelerators": "error"
+  },
+  "world_size_formula": "node_count * processes_per_node"
+}

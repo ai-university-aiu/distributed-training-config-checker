@@ -1,0 +1,7 @@
+{
+  "framework": "tensorflow",
+  "strategy": "MirroredStrategy",
+  "machine": {
+    "accelerators_per_node": 4
+  }
+}

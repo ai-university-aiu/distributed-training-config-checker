@@ -1,0 +1,23 @@
+[package]
+name = "distributed_training_config_checker"
+version = "0.1.0"
+edition = "2024"
+description = "Reports where the files of a distributed training job disagree with each other, without running any of them."
+license = "Apache-2.0"
+repository = "https://github.com/ai-university-aiu/distributed-training-config-checker"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+yaml-rust2 = "0.10"
+futures = { version = "0.3", default-features = false, features = ["std"], optional = true }
+object_store = { version = "0.13", default-features = false, features = ["aws", "gcp", "azure"], optional = true }
+tokio = { version = "1", features = ["rt", "net", "time"], optional = true }
+
+[dev-dependencies]
+jsonschema = { version = "0.67", default-features = false }
+proptest = "1"
+
+[features]
+cloud_storage = ["dep:object_store", "dep:tokio", "dep:futures"]

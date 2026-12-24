@@ -1,0 +1,20 @@
+status: passed
+unknown task_type_allowed (error): a needed value is not in the inputs
+unknown task_type_in_cluster (error): a needed value is not in the inputs
+unknown task_index_in_range (error): a needed value is not in the inputs
+unknown single_chief (error): a needed value is not in the inputs
+unknown no_master_role (error): a needed value is not in the inputs
+unknown unique_addresses (error): a needed value is not in the inputs
+unknown cluster_addresses_agree (error): a needed value is not in the inputs
+unknown role_counts_agree (error): a needed value is not in the inputs
+unknown primary_pool_single_replica (error): a needed value is not in the inputs
+unknown node_count_agrees (error): a needed value is not in the inputs
+unknown processes_per_node_agrees (error): a needed value is not in the inputs
+unknown accelerators_agree (error): a needed value is not in the inputs
+unknown world_size_matches (error): a needed value is not in the inputs
+unknown processes_within_accelerators (error): a needed value is not in the inputs
+unknown global_batch_divisible (error): a needed value is not in the inputs
+unknown batch_sizes_consistent (error): a needed value is not in the inputs
+passed strategy_agrees (error): the strategy in the code equals the strategy in the job spec
+unknown strategy_fits_cluster (error): a needed value is not in the inputs
+passed dataset_distributed (error): a custom training loop under a multiple replica strategy distributes its dataset

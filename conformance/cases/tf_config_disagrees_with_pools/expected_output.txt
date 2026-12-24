@@ -1,0 +1,230 @@
+{
+  "tool": "distributed_training_config_checker",
+  "version": "0.1.0",
+  "status": "failed",
+  "inputs": [
+    {
+      "location": "conformance/inputs/tf_config_good.json",
+      "format": "tf_config"
+    },
+    {
+      "location": "conformance/inputs/worker_pools_short.json",
+      "format": "worker_pool_specs"
+    }
+  ],
+  "facts": [
+    {
+      "name": "role_set",
+      "value": "cluster",
+      "source": "conformance/inputs/tf_config_good.json"
+    },
+    {
+      "name": "role_addresses:chief",
+      "value": 1,
+      "source": "conformance/inputs/tf_config_good.json"
+    },
+    {
+      "name": "address:chief",
+      "value": "host-a:2222",
+      "source": "conformance/inputs/tf_config_good.json"
+    },
+    {
+      "name": "role_addresses:worker",
+      "value": 3,
+      "source": "conformance/inputs/tf_config_good.json"
+    },
+    {
+      "name": "address:worker",
+      "value": "host-b:2222",
+      "source": "conformance/inputs/tf_config_good.json"
+    },
+    {
+      "name": "address:worker",
+      "value": "host-c:2222",
+      "source": "conformance/inputs/tf_config_good.json"
+    },
+    {
+      "name": "address:worker",
+      "value": "host-d:2222",
+      "source": "conformance/inputs/tf_config_good.json"
+    },
+    {
+      "name": "task_type",
+      "value": "worker",
+      "source": "conformance/inputs/tf_config_good.json"
+    },
+    {
+      "name": "task_index",
+      "value": 1,
+      "source": "conformance/inputs/tf_config_good.json"
+    },
+    {
+      "name": "role_set",
+      "value": "pools",
+      "source": "conformance/inputs/worker_pools_short.json"
+    },
+    {
+      "name": "role_replicas:chief",
+      "value": 1,
+      "source": "conformance/inputs/worker_pools_short.json"
+    },
+    {
+      "name": "primary_pool_replicas",
+      "value": 1,
+      "source": "conformance/inputs/worker_pools_short.json"
+    },
+    {
+      "name": "accelerators_per_node",
+      "value": 4,
+      "source": "conformance/inputs/worker_pools_short.json"
+    },
+    {
+      "name": "role_replicas:worker",
+      "value": 2,
+      "source": "conformance/inputs/worker_pools_short.json"
+    },
+    {
+      "name": "accelerators_per_node",
+      "value": 4,
+      "source": "conformance/inputs/worker_pools_short.json"
+    },
+    {
+      "name": "node_count",
+      "value": 4,
+      "source": "conformance/inputs/tf_config_good.json"
+    },
+    {
+      "name": "node_count",
+      "value": 3,
+      "source": "conformance/inputs/worker_pools_short.json"
+    }
+  ],
+  "results": [
+    {
+      "rule": "task_type_allowed",
+      "status": "passed",
+      "severity": "error",
+      "message": "the task type is chief, worker, ps, evaluator, master or one the policy adds"
+    },
+    {
+      "rule": "task_type_in_cluster",
+      "status": "passed",
+      "severity": "error",
+      "message": "the task type has addresses in its cluster, except evaluator"
+    },
+    {
+      "rule": "task_index_in_range",
+      "status": "passed",
+      "severity": "error",
+      "message": "the task index or node rank lies inside its list"
+    },
+    {
+      "rule": "single_chief",
+      "status": "passed",
+      "severity": "error",
+      "message": "there is at most one chief or master"
+    },
+    {
+      "rule": "no_master_role",
+      "status": "passed",
+      "severity": "error",
+      "message": "the deprecated master entry is not used"
+    },
+    {
+      "rule": "unique_addresses",
+      "status": "passed",
+      "severity": "error",
+      "message": "no address appears twice in one cluster"
+    },
+    {
+      "rule": "cluster_addresses_agree",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "role_counts_agree",
+      "status": "failed",
+      "severity": "error",
+      "message": "the worker count differs: 3 in conformance/inputs/tf_config_good.json, 2 in conformance/inputs/worker_pools_short.json"
+    },
+    {
+      "rule": "primary_pool_single_replica",
+      "status": "passed",
+      "severity": "error",
+      "message": "the first worker pool has exactly one replica"
+    },
+    {
+      "rule": "node_count_agrees",
+      "status": "failed",
+      "severity": "error",
+      "message": "node_count differs: 4 in conformance/inputs/tf_config_good.json, 3 in conformance/inputs/worker_pools_short.json"
+    },
+    {
+      "rule": "processes_per_node_agrees",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "accelerators_agree",
+      "status": "passed",
+      "severity": "error",
+      "message": "every source states the same accelerators per node"
+    },
+    {
+      "rule": "world_size_matches",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "processes_within_accelerators",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "no_idle_accelerators",
+      "status": "not_applicable",
+      "severity": "warning",
+      "message": "this job is not concerned"
+    },
+    {
+      "rule": "one_launcher_per_node",
+      "status": "not_applicable",
+      "severity": "error",
+      "message": "this job is not concerned"
+    },
+    {
+      "rule": "global_batch_divisible",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "batch_sizes_consistent",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "strategy_agrees",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "strategy_fits_cluster",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "dataset_distributed",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    }
+  ]
+}

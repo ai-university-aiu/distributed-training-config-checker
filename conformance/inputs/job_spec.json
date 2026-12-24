@@ -1,0 +1,13 @@
+{
+  "framework": "pytorch",
+  "launcher": "torchrun",
+  "machine": {
+    "node_count": 2,
+    "accelerators_per_node": 4
+  },
+  "world_size": 8,
+  "batch": {
+    "global_size": 256,
+    "per_replica_size": 32
+  }
+}

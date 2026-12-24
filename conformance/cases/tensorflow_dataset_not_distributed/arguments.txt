@@ -1,0 +1,5 @@
+check
+--input
+conformance/inputs/job_spec_tensorflow.json
+--code
+conformance/inputs/train_not_distributed.py

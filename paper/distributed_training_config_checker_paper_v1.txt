@@ -1,0 +1,83 @@
+Catching Disagreements Between The Files Of A Distributed Training Job: distributed_training_config_checker
+
+Author: D. R. Dison, Founder of AIU (Artificial Intelligence University). Creator and Owner of PrologAI and Mentova. Open Researcher and Contributor ID (ORCID): 0009-0001-9246-5758. (https://www.linkedin.com/in/d-r-dison/)
+
+Abstract
+
+Distributed training splits the training of a machine learning model across several machines or several graphics processing units (GPUs, chips that do heavy arithmetic).
+
+The job is described in several places that nothing forces to agree.
+
+This paper announces version 0.1.0 of distributed_training_config_checker, a small deterministic program that reads those descriptions as data and reports where they disagree.
+
+It is tested on small constructed examples only, and no claim is made about how often real jobs contain these faults.
+
+The Problem
+
+The training code chooses a strategy, which is the plan for sharing work between devices.
+
+A job specification states how many machines to start.
+
+TF_CONFIG, a TensorFlow setting written in JavaScript Object Notation (JSON), lists the address of every machine and names the role of the current one.
+
+A launcher such as torchrun or the Slurm cluster scheduler states how many processes each machine runs.
+
+When these differ, a job can wait for ever for a machine that will not come, or run while devices that were paid for do nothing.
+
+Related Work And The Gap
+
+A web search and page reading on the date of writing found these neighbours.
+
+The torch-preflight project checks PyTorch training code statically, including a missing distributed sampler.
+
+TrainCheck traces a running PyTorch job.
+
+The Kubeflow training operator rejects a TensorFlow job with more than one chief when it is submitted to a live Kubernetes cluster.
+
+No free tool was found that compares the training code, the job specification, TF_CONFIG, torchrun arguments and Slurm directives with each other before launch.
+
+A search cannot prove that no such tool exists.
+
+How The Tool Works
+
+Each input format has its own small reader that turns content into facts, and every fact carries the name of the file it came from.
+
+Each of the 21 rules is a function of the facts and an optional team policy, and answers passed, failed, unknown or not_applicable, or is shown as disabled.
+
+A rule that compares sources needs at least two values, so a single statement is never counted as agreement.
+
+A value that cannot be read literally, such as a shell variable, is left unknown.
+
+The documented torchrun default of one node and one process is applied when a flag is absent, and is labelled as a default.
+
+A run in which no rule could be judged is a failure.
+
+Training code is split into words without being imported or run, and a custom TensorFlow training loop under a multiple replica strategy that never distributes its dataset is reported, where a replica is one copy of the model doing part of the work.
+
+JSON and YAML Ain't Markup Language (YAML) documents with repeated keys are refused, as are YAML aliases, oversized files and deep nesting.
+
+What Was Built And Measured
+
+The tool is written in Rust, with a command-line program, published schemas and an optional feature for cloud object storage.
+
+On one Linux machine on 2026-12-24, 31 tests passed with default features and 36 with all features, and the static analyser clippy reported no warnings.
+
+The tests include 11 conformance cases, which are stored commands with their expected exit codes and output.
+
+Amazon and Azure storage were read and written through local emulators, Google storage was only read through a local emulator, and no real cloud was contacted.
+
+What The Tool Does Not Do
+
+It does not run or profile a training job, test hardware or lint PyTorch code.
+
+It reads no SageMaker, Kubeflow or Ray job files.
+
+It does not recognize a strategy imported under another name, and it treats any call named fit as distributing the dataset.
+
+It has not been evaluated on job files from real teams, so its rate of false alarms is not known.
+
+Availability
+
+The source is at https://github.com/ai-university-aiu/distributed-training-config-checker under the Apache-2.0 licence.
+
+Copyright (C) 2026 by D. R. Dison (LinkedIn) All rights reserved. No part of this work may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without the prior written permission of the publisher, D. R. Dison, except as provided by U.S. Copyright Law or for the use of brief quotations in a review. Acknowledgment: This work was produced with the aid of various technological tools, including Work Processing Tools (WPT), Desktop Publishing Tools (DPT), Image Processing Tools (IPT), and Artificial Intelligence Tools (AIT).

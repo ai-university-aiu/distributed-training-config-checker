@@ -1,0 +1,7 @@
+check
+--input
+conformance/inputs/job_spec.json
+--input
+conformance/inputs/torchrun_four_processes.sh
+--policy
+conformance/inputs/policy.json
