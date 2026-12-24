@@ -1,0 +1,18 @@
+{
+  "workerPoolSpecs": [
+    {
+      "replicaCount": "1",
+      "machineSpec": {
+        "acceleratorType": "NVIDIA_TESLA_T4",
+        "acceleratorCount": 4
+      }
+    },
+    {
+      "replicaCount": "3",
+      "machineSpec": {
+        "acceleratorType": "NVIDIA_TESLA_T4",
+        "acceleratorCount": 4
+      }
+    }
+  ]
+}

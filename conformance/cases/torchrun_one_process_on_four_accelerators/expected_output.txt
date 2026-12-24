@@ -1,0 +1,21 @@
+status: failed
+unknown task_type_allowed (error): a needed value is not in the inputs
+unknown task_type_in_cluster (error): a needed value is not in the inputs
+passed task_index_in_range (error): the task index or node rank lies inside its list
+unknown single_chief (error): a needed value is not in the inputs
+unknown no_master_role (error): a needed value is not in the inputs
+unknown unique_addresses (error): a needed value is not in the inputs
+unknown cluster_addresses_agree (error): a needed value is not in the inputs
+unknown role_counts_agree (error): a needed value is not in the inputs
+unknown primary_pool_single_replica (error): a needed value is not in the inputs
+passed node_count_agrees (error): every source states the same number of nodes
+unknown processes_per_node_agrees (error): a needed value is not in the inputs
+unknown accelerators_agree (error): a needed value is not in the inputs
+failed world_size_matches (error): world size 8 in conformance/inputs/job_spec.json but the other settings give 2
+passed processes_within_accelerators (error): processes per node do not exceed accelerators per node
+failed no_idle_accelerators (warning): processes per node is 1, which leaves 3 of 4 accelerators idle
+passed global_batch_divisible (error): the global batch size divides evenly by the replicas
+failed batch_sizes_consistent (error): global batch 256 is not per replica batch 32 times 2 replicas
+unknown strategy_agrees (error): a needed value is not in the inputs
+unknown strategy_fits_cluster (error): a needed value is not in the inputs
+unknown dataset_distributed (error): a needed value is not in the inputs

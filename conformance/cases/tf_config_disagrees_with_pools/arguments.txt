@@ -1,0 +1,5 @@
+check
+--input
+conformance/inputs/tf_config_good.json
+--input
+conformance/inputs/worker_pools_short.json

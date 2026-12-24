@@ -1,0 +1,7 @@
+explain
+--input
+conformance/inputs/job_spec.json
+--input
+conformance/inputs/torchrun_one_process.sh
+--rule
+world_size_matches

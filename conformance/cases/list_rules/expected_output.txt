@@ -1,0 +1,21 @@
+task_type_allowed - the task type is chief, worker, ps, evaluator, master or one the policy adds
+task_type_in_cluster - the task type has addresses in its cluster, except evaluator
+task_index_in_range - the task index or node rank lies inside its list
+single_chief - there is at most one chief or master
+no_master_role - the deprecated master entry is not used
+unique_addresses - no address appears twice in one cluster
+cluster_addresses_agree - every source lists the same addresses for a role
+role_counts_agree - address counts and replica counts of each role are equal
+primary_pool_single_replica - the first worker pool has exactly one replica
+node_count_agrees - every source states the same number of nodes
+processes_per_node_agrees - every source states the same processes per node
+accelerators_agree - every source states the same accelerators per node
+world_size_matches - the declared world size equals nodes times processes per node or the policy formula
+processes_within_accelerators - processes per node do not exceed accelerators per node
+no_idle_accelerators - a one process per accelerator launcher leaves no accelerator idle
+one_launcher_per_node - Slurm starts one torchrun launcher per node
+global_batch_divisible - the global batch size divides evenly by the replicas
+batch_sizes_consistent - global batch size equals per replica batch size times replicas
+strategy_agrees - the strategy in the code equals the strategy in the job spec
+strategy_fits_cluster - the strategy suits the shape of the cluster
+dataset_distributed - a custom training loop under a multiple replica strategy distributes its dataset

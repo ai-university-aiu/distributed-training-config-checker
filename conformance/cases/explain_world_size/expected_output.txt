@@ -1,0 +1,18 @@
+rule: world_size_matches
+meaning: the declared world size equals nodes times processes per node or the policy formula
+status: failed
+severity: error
+message: world size 8 in conformance/inputs/job_spec.json but the other settings give 2
+facts:
+  framework = pytorch from conformance/inputs/job_spec.json
+  launcher = torchrun from conformance/inputs/job_spec.json
+  node_count = 2 from conformance/inputs/job_spec.json
+  accelerators_per_node = 4 from conformance/inputs/job_spec.json
+  global_batch_size = 256 from conformance/inputs/job_spec.json
+  per_replica_batch_size = 32 from conformance/inputs/job_spec.json
+  world_size = 8 from conformance/inputs/job_spec.json
+  launcher = torchrun from conformance/inputs/torchrun_one_process.sh
+  torchrun = present from conformance/inputs/torchrun_one_process.sh
+  node_count = 2 from conformance/inputs/torchrun_one_process.sh
+  node_rank = 0 from conformance/inputs/torchrun_one_process.sh
+  processes_per_node = 1 from conformance/inputs/torchrun_one_process.sh (torchrun default)

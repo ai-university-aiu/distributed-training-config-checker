@@ -1,0 +1,205 @@
+{
+  "tool": "distributed_training_config_checker",
+  "version": "0.1.0",
+  "status": "passed",
+  "inputs": [
+    {
+      "location": "conformance/inputs/job_spec.json",
+      "format": "job_spec"
+    },
+    {
+      "location": "conformance/inputs/torchrun_four_processes.sh",
+      "format": "torchrun_arguments"
+    }
+  ],
+  "facts": [
+    {
+      "name": "framework",
+      "value": "pytorch",
+      "source": "conformance/inputs/job_spec.json"
+    },
+    {
+      "name": "launcher",
+      "value": "torchrun",
+      "source": "conformance/inputs/job_spec.json"
+    },
+    {
+      "name": "node_count",
+      "value": 2,
+      "source": "conformance/inputs/job_spec.json"
+    },
+    {
+      "name": "accelerators_per_node",
+      "value": 4,
+      "source": "conformance/inputs/job_spec.json"
+    },
+    {
+      "name": "global_batch_size",
+      "value": 256,
+      "source": "conformance/inputs/job_spec.json"
+    },
+    {
+      "name": "per_replica_batch_size",
+      "value": 32,
+      "source": "conformance/inputs/job_spec.json"
+    },
+    {
+      "name": "world_size",
+      "value": 8,
+      "source": "conformance/inputs/job_spec.json"
+    },
+    {
+      "name": "launcher",
+      "value": "torchrun",
+      "source": "conformance/inputs/torchrun_four_processes.sh"
+    },
+    {
+      "name": "torchrun",
+      "value": "present",
+      "source": "conformance/inputs/torchrun_four_processes.sh"
+    },
+    {
+      "name": "node_count",
+      "value": 2,
+      "source": "conformance/inputs/torchrun_four_processes.sh"
+    },
+    {
+      "name": "processes_per_node",
+      "value": 4,
+      "source": "conformance/inputs/torchrun_four_processes.sh"
+    },
+    {
+      "name": "node_rank",
+      "value": 0,
+      "source": "conformance/inputs/torchrun_four_processes.sh"
+    }
+  ],
+  "results": [
+    {
+      "rule": "task_type_allowed",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "task_type_in_cluster",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "task_index_in_range",
+      "status": "passed",
+      "severity": "error",
+      "message": "the task index or node rank lies inside its list"
+    },
+    {
+      "rule": "single_chief",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "no_master_role",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "unique_addresses",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "cluster_addresses_agree",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "role_counts_agree",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "primary_pool_single_replica",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "node_count_agrees",
+      "status": "passed",
+      "severity": "error",
+      "message": "every source states the same number of nodes"
+    },
+    {
+      "rule": "processes_per_node_agrees",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "accelerators_agree",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "world_size_matches",
+      "status": "passed",
+      "severity": "error",
+      "message": "the declared world size equals nodes times processes per node or the policy formula"
+    },
+    {
+      "rule": "processes_within_accelerators",
+      "status": "passed",
+      "severity": "error",
+      "message": "processes per node do not exceed accelerators per node"
+    },
+    {
+      "rule": "no_idle_accelerators",
+      "status": "passed",
+      "severity": "error",
+      "message": "a one process per accelerator launcher leaves no accelerator idle"
+    },
+    {
+      "rule": "one_launcher_per_node",
+      "status": "not_applicable",
+      "severity": "error",
+      "message": "this job is not concerned"
+    },
+    {
+      "rule": "global_batch_divisible",
+      "status": "passed",
+      "severity": "error",
+      "message": "the global batch size divides evenly by the replicas"
+    },
+    {
+      "rule": "batch_sizes_consistent",
+      "status": "passed",
+      "severity": "error",
+      "message": "global batch size equals per replica batch size times replicas"
+    },
+    {
+      "rule": "strategy_agrees",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "strategy_fits_cluster",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "dataset_distributed",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    }
+  ]
+}

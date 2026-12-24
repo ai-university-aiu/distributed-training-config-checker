@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "job_spec",
+  "type": "object",
+  "properties": {
+    "framework": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "strategy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "launcher": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "replica_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "machine": {
+      "type": "object",
+      "properties": {
+        "node_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "processes_per_node": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "accelerators_per_node": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "additionalProperties": false
+    },
+    "world_size": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "batch": {
+      "type": "object",
+      "properties": {
+        "global_size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "per_replica_size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "replica_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "additionalProperties": false
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

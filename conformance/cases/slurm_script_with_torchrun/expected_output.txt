@@ -1,0 +1,176 @@
+{
+  "tool": "distributed_training_config_checker",
+  "version": "0.1.0",
+  "status": "passed",
+  "inputs": [
+    {
+      "location": "conformance/inputs/slurm_good.sh",
+      "format": "slurm_variables"
+    }
+  ],
+  "facts": [
+    {
+      "name": "slurm",
+      "value": "present",
+      "source": "conformance/inputs/slurm_good.sh"
+    },
+    {
+      "name": "node_count",
+      "value": 2,
+      "source": "conformance/inputs/slurm_good.sh"
+    },
+    {
+      "name": "slurm_tasks_per_node",
+      "value": 1,
+      "source": "conformance/inputs/slurm_good.sh"
+    },
+    {
+      "name": "accelerators_per_node",
+      "value": 4,
+      "source": "conformance/inputs/slurm_good.sh"
+    },
+    {
+      "name": "launcher",
+      "value": "torchrun",
+      "source": "conformance/inputs/slurm_good.sh"
+    },
+    {
+      "name": "torchrun",
+      "value": "present",
+      "source": "conformance/inputs/slurm_good.sh"
+    },
+    {
+      "name": "processes_per_node",
+      "value": 4,
+      "source": "conformance/inputs/slurm_good.sh"
+    }
+  ],
+  "results": [
+    {
+      "rule": "task_type_allowed",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "task_type_in_cluster",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "task_index_in_range",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "single_chief",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "no_master_role",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "unique_addresses",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "cluster_addresses_agree",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "role_counts_agree",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "primary_pool_single_replica",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "node_count_agrees",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "processes_per_node_agrees",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "accelerators_agree",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "world_size_matches",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "processes_within_accelerators",
+      "status": "passed",
+      "severity": "error",
+      "message": "processes per node do not exceed accelerators per node"
+    },
+    {
+      "rule": "no_idle_accelerators",
+      "status": "passed",
+      "severity": "warning",
+      "message": "a one process per accelerator launcher leaves no accelerator idle"
+    },
+    {
+      "rule": "one_launcher_per_node",
+      "status": "passed",
+      "severity": "error",
+      "message": "Slurm starts one torchrun launcher per node"
+    },
+    {
+      "rule": "global_batch_divisible",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "batch_sizes_consistent",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "strategy_agrees",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "strategy_fits_cluster",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    },
+    {
+      "rule": "dataset_distributed",
+      "status": "unknown",
+      "severity": "error",
+      "message": "a needed value is not in the inputs"
+    }
+  ]
+}
