@@ -1,0 +1,117 @@
+Repository: distributed-training-config-checker - Version 2 - 2026-12-24
+
+PSEUDOCODE
+
+This document gives the algorithm in English Readable Code (ERC), a notation of structured English sentences that can be translated mechanically into code.
+
+Define a function called rules_run_check with parameters storage and request that performs the following operations:
+
+If the number of inputs is zero or greater than sixty-four, then return a configuration error to the calling function.
+
+Call the function policy_load with parameters storage and request and store the result in policy.
+
+Create a list variable called facts with initial value empty list.
+
+For each location in the inputs of request, do the following operations:
+
+Call the function storage_adapter_read with parameters location and maximum_bytes and store the result in content.
+
+Call the function readers_detect_format with parameter content and store the result in format.
+
+Call the reader named for format with parameters content and location and add its facts to facts.
+
+End the for loop.
+
+For each location in the code files of request, do the following operations:
+
+Call the function code_reader_scan with parameters content and location and add its facts to facts.
+
+End the for loop.
+
+Create a list variable called results with initial value empty list.
+
+For each rule in the rule list, do the following operations:
+
+If rule is disabled by policy, then continue with the next rule.
+
+Call the function named for rule with parameters facts and policy and store the result in outcome.
+
+If outcome is unknown and rule is required by policy, then set outcome to failed.
+
+Add outcome to the end of results.
+
+End the for loop.
+
+If no result is passed or failed, then add the failed result nothing_checked to results.
+
+Return the report of inputs, facts and results to the calling function.
+
+End the function definition.
+
+Define a function called code_reader_scan with parameter content that performs the following operations:
+
+Create the list of identifier and punctuation tokens, skipping comments and string contents.
+
+If a string is not closed, then return an unreadable input error to the calling function.
+
+For each known strategy name followed by an opening parenthesis, record a code strategy fact.
+
+Record whether the tokens show a custom training loop, a fit call, and a dataset distribution call.
+
+Return the facts to the calling function.
+
+End the function definition.
+
+Define a function called rules_agreement with parameters facts and name that performs the following operations:
+
+Collect the values of all facts called name.
+
+If there are fewer than two values, then return unknown to the calling function.
+
+If two values differ, then return failed with every value and its source to the calling function.
+
+Return passed to the calling function.
+
+End the function definition.
+
+Define a function called rules_replica_count with parameter facts that performs the following operations:
+
+If an explicit replica count fact exists, then return it to the calling function.
+
+If the job is TensorFlow, then return node count times the larger of one and accelerators per node to the calling function.
+
+Otherwise return node count times processes per node to the calling function.
+
+Return unknown to the calling function when any needed value is missing.
+
+End the function definition.
+
+Define a function called command_line_run with parameter arguments that performs the following operations:
+
+Parse arguments, and if they are invalid then return exit code two to the calling function.
+
+Call the function rules_run_check and store the result in report.
+
+If report is an error, then write the error and return its exit code to the calling function.
+
+Write report in the chosen output format.
+
+If report has a failed result of error severity, then return exit code one to the calling function.
+
+Return exit code zero to the calling function.
+
+End the function definition.
+
+CHANGE IN THIS VERSION
+
+An agreement rule now needs two values.
+
+Define a function called rules_prepare_facts with parameter facts that performs the following operations:
+
+If no torchrun fact exists and the launcher option is not torchrun, then rename Slurm task facts to processes per node and world size.
+
+For each source with a role list and no parameter server, add a node count equal to its chief, master and worker count.
+
+Return facts to the calling function.
+
+End the function definition.

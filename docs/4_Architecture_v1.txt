@@ -1,0 +1,49 @@
+Repository: distributed-training-config-checker - Version 1 - 2026-12-24
+
+ARCHITECTURE
+
+The tool is one Rust crate holding a library and a command-line program.
+
+Each module hides one changeable decision.
+
+• command_line - the commands, options and exit codes.
+
+• storage_adapter - the only door to files, with a local implementation and an in memory fake for tests.
+
+• cloud_storage - the optional adapter for gs://, s3:// and abfss:// built on the open source object_store library.
+
+• document - strict JSON and YAML reading with limits.
+
+• readers and code_reader - one function per input format, each turning content into facts.
+
+• facts - the fact and fact set types.
+
+• rules - one function per rule, pure and without input or output.
+
+• formula - the small arithmetic evaluator for the policy formula.
+
+• policy - the policy file.
+
+• report - the report type and its JSON and text forms.
+
+• error_model - error kinds and their exit codes.
+
+DATA MODEL
+
+A fact is a name, a value that is a whole number or a text, and a source.
+
+A result is a rule, a status, a severity and a message.
+
+A report is the tool name, version, status, inputs with their formats, facts and results.
+
+SECURITY
+
+Inputs are data only and are never executed.
+
+Code is scanned by a tokenizer that does not recurse, so deeply nested code cannot exhaust the stack.
+
+YAML aliases are refused, so an alias expansion bomb cannot occur.
+
+PORTABILITY
+
+The rules never touch the network, and only the storage adapter differs between platforms.

@@ -1,0 +1,133 @@
+Repository: distributed-training-config-checker - Version 2 - 2026-12-24
+
+SPECIFICATION
+
+This document is the Product Requirements Document for version 0.1.0.
+
+INPUTS
+
+• job_spec - the tool's own YAML Ain't Markup Language (YAML) or JSON file with framework, strategy, launcher, roles, machine, world_size, batch and task.
+
+• tf_config - TF_CONFIG JSON with cluster and task.
+
+• worker_pool_specs - a Google Vertex AI custom job file with workerPoolSpecs, whose pools are positional: chief, worker, parameter server, evaluator.
+
+• torchrun_arguments - a JSON list of arguments or text holding a torchrun command line.
+
+• slurm_variables - a Slurm batch script or a file of SLURM_ variables, where Slurm is a common open source cluster scheduler.
+
+• Training code in Python, given with the code option, read as text only.
+
+Several inputs may be given in one run, and their facts are compared.
+
+The format is detected from the content and can be forced with the format option.
+
+RULES (Must have)
+
+• task_type_allowed - the task type is chief, worker, ps, evaluator or master, or is listed in the policy.
+
+• task_type_in_cluster - the task type has addresses in the cluster, except evaluator.
+
+• task_index_in_range - the task index, or torchrun node rank, lies inside its list.
+
+• single_chief - at most one chief or master.
+
+• no_master_role - the deprecated master entry is not used.
+
+• unique_addresses - no address appears twice in one cluster.
+
+• cluster_addresses_agree - every source lists the same addresses, in the same order, for a role.
+
+• role_counts_agree - address counts and replica counts of each role are equal across sources.
+
+• primary_pool_single_replica - the first worker pool has exactly one replica.
+
+• node_count_agrees, processes_per_node_agrees, accelerators_agree - every source states the same number.
+
+• world_size_matches - a declared world size equals nodes times processes per node, or the policy formula.
+
+• processes_within_accelerators - processes per node do not exceed GPUs per node.
+
+• no_idle_accelerators - a launcher that uses one process per GPU does not leave GPUs idle (warning).
+
+• one_launcher_per_node - with torchrun, Slurm does not start more than one launcher per node.
+
+• global_batch_divisible - the global batch size divides evenly by the number of replicas.
+
+• batch_sizes_consistent - global batch size equals per replica batch size times replicas.
+
+• strategy_agrees - the strategy in the code equals the strategy in the job specification.
+
+• strategy_fits_cluster - a single machine strategy is not used on several machines, parameter server strategy has parameter servers, and multi worker mirrored strategy has none.
+
+• dataset_distributed - a TensorFlow custom training loop under a multiple replica strategy distributes its dataset.
+
+The Keras fit method distributes a dataset by itself, so code that calls fit and has no custom loop passes.
+
+An agreement rule needs at least two values, and with one value it reports unknown.
+
+A role list is complete, so a role that is missing from it counts as zero, except the evaluator.
+
+Master is counted as chief.
+
+Slurm task counts are training process counts when there is no torchrun command, and launcher counts when there is one.
+
+When torchrun omits the node count or the process count, the documented torchrun default of one is used and named as a default in the source.
+
+The idle accelerator rule does not apply to TensorFlow jobs, because one process drives all accelerators of a machine.
+
+Each rule reports passed, failed, unknown, not_applicable or disabled.
+
+A replica is one copy of the model doing part of the work.
+
+POLICY FILE
+
+The optional policy file may set disabled_rules, required_rules (unknown then fails), severity per rule, additional_task_types and world_size_formula.
+
+The formula uses whole numbers, plus, minus, times, divide, parentheses and the names node_count, processes_per_node and accelerators_per_node.
+
+COMMANDS
+
+• check - evaluate all rules.
+
+• explain - show one rule, its status, and every fact with its source.
+
+• list_rules - list the rule names and meanings.
+
+OPTIONS
+
+• input (repeatable), code (repeatable), format, launcher, policy, output_format (json or text), output_file.
+
+EXIT CODES
+
+• 0 success, 1 a finding, 2 configuration or schema error, 3 unreadable input, 4 internal error.
+
+A run in which no rule could be evaluated reports the finding nothing_checked and exits 1.
+
+NON FUNCTIONAL REQUIREMENTS
+
+• Each input is at most 4 mebibytes, nesting at most 64 levels, and at most 64 inputs.
+
+• Duplicate keys in JSON and YAML are refused, and YAML anchors and aliases are refused.
+
+• The same inputs give byte identical reports.
+
+• The default build reads local files only, and the cargo feature cloud_storage adds gs://, s3:// and abfss:// locations.
+
+• License Apache-2.0, version 0.1.0.
+
+WON'T HAVE THIS TIME
+
+• SageMaker, Kubeflow and Ray job formats, PyTorch code rules, instance type to GPU count tables, client libraries and a web service.
+
+OPEN QUESTIONS FOR THE OWNER, WITH DEFAULTS
+
+• Whether a master entry should fail: default is an error that the policy can lower to a warning.
+
+• Whether idle GPUs should fail: default is a warning.
+
+• Whether to offer the single chief style checks upstream instead: default is to build the thin tool.
+
+CHANGE IN THIS VERSION
+
+Writing the code added the address agreement rule, stated that one value cannot agree with itself, and wrote down the role list, master and Slurm meanings.

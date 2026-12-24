@@ -1,0 +1,17 @@
+Repository: distributed-training-config-checker - Version 1 - 2026-12-24
+
+DEMONSTRATION
+
+The demonstration uses only small files in the conformance folder.
+
+• Show a TF_CONFIG with two workers against a worker pool specification with four, and the finding that names both files.
+
+• Show a torchrun command that starts one process on a four GPU machine, and the idle GPU warning and world size failure.
+
+• Show a TensorFlow custom training loop with a mirrored strategy that never distributes its dataset.
+
+• Show the corrected files passing.
+
+• Show explain for the world size rule.
+
+The demonstration runs no training job and needs no cloud account and no GPU.

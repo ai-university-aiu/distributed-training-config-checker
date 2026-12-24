@@ -1,0 +1,53 @@
+Repository: distributed-training-config-checker - Version 2 - 2026-12-24
+
+COMPLETION
+
+Version 0.1.0 is built.
+
+MEASURED ON 2026-12-24 ON ONE LINUX MACHINE
+
+• cargo test with default features: 31 tests passed, none failed.
+
+• cargo test with all features and the emulators: 36 tests passed, none failed.
+
+• cargo clippy with all targets and all features: no warnings.
+
+• Comment coverage script over Rust and Python files: no code line without a Purpose comment.
+
+• Conformance cases: 11.
+
+• Rules: 21, plus the nothing_checked finding.
+
+PLATFORM SUPPORT
+
+• Open source path on a local Linux machine: tested.
+
+• Amazon form s3://: read and write tested against the moto emulator only.
+
+• Azure form abfss://: read and write tested against the Azurite emulator only.
+
+• Google form gs://: read tested against the fake-gcs-server emulator only, and writing is not tested.
+
+• No real cloud was contacted, so no real cloud platform is verified.
+
+• Windows and macOS: not tested.
+
+NOT BUILT
+
+• SageMaker, Kubeflow and Ray job formats.
+
+• Client libraries in Python, Java, JavaScript, Go and C#.
+
+• A web service and a database or secret store adapter, which this tool does not need for its job.
+
+KNOWN LIMITS
+
+• A strategy imported under another name is not recognized.
+
+• Any call named fit counts as distributing the dataset.
+
+• A TF_CONFIG cluster is assumed to run one task per machine when the node count is derived.
+
+• Only the Vertex AI worker pool layout of a cloud job file is read.
+
+• The tool has not been run on job files from real teams.

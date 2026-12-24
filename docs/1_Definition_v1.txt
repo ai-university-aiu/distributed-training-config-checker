@@ -1,0 +1,99 @@
+Repository: distributed-training-config-checker - Version 1 - 2026-12-24
+
+DEFINITION
+
+This document is the Vision Document of distributed_training_config_checker, written in the Definition phase of the Definition, Specification, Pseudocode, Architecture, Refinement, Completion, and Demonstration (DSPARCD) method.
+
+THE ESSENCE IN ONE SENTENCE
+
+distributed_training_config_checker reads the files that describe a distributed training job, without running any of them, and reports where they disagree with each other.
+
+Distributed training means splitting the training of a machine learning model across several computers or several graphics processing units (GPUs, chips that do heavy arithmetic).
+
+A job specification is a small settings file that says how many machines to start and what role each one plays.
+
+TF_CONFIG is a TensorFlow setting, written in JavaScript Object Notation (JSON), that lists the address of every machine and says which one this is.
+
+THE PROBLEM
+
+The strategy chosen in the code, the role counts in the job specification, the machine addresses, the launcher settings and the GPU counts are written in different places, and nothing forces them to agree.
+
+A mistake can leave a job hanging, or running with fewer processes than were paid for, with no error message.
+
+Machine learning engineers, platform engineers and budget owners feel this pain.
+
+THE NAMED GAP
+
+No free tool found reads the training code, the job specification, the worker pool specification, TF_CONFIG, torchrun arguments and Slurm directives before launch and reports where their strategy, role counts, task index, GPU counts, process counts, world size and batch sizes disagree.
+
+The world size is the total number of cooperating processes.
+
+WHAT IT IS
+
+• A small deterministic command-line program and library written in Rust.
+
+• A static checker that compares facts read from several files and names the source of every fact.
+
+• A gate that exits with code 1 when an error finding exists.
+
+WHAT IT IS NOT
+
+• It does not run, import or execute any inspected code or script.
+
+• It does not profile a running job or test hardware.
+
+• It does not lint PyTorch training code, and the missing distributed sampler rule is left to torch-preflight.
+
+• It is not a machine learning model and has no hidden weights.
+
+• It needs no cloud account.
+
+GUIDING PRINCIPLES
+
+• principle_never_guess - a value that is not written in an input, and is not a documented launcher default, is reported as unknown.
+
+• principle_name_the_source - every fact and every finding names the file it came from.
+
+• principle_nothing_checked_is_not_a_pass - a run that could evaluate no rule fails.
+
+• principle_stand_alone - the tool shares no code with any other tool.
+
+PRIOR-ART RECORD
+
+The proposal pass before this one ran four searches and opened three pages.
+
+This recheck, on 2026-12-24, ran the following six searches.
+
+• validate TF_CONFIG and worker pool spec consistency checker tool static preflight
+
+• torchrun nproc_per_node GPU count mismatch static validation of training job config before launch open source
+
+• Vertex AI custom job workerPoolSpecs linter OR SageMaker distribution config validator distributed training spec
+
+• github distributed training job manifest lint Slurm ntasks-per-node gres mismatch checker PyTorchJob Kubeflow validate
+
+• Kubeflow Trainer admission webhook validate replica specs TFJob chief more than one; open source CLI TF_CONFIG validator 2026
+
+• SageMaker distributed training preflight check instance_count processes_per_host validator tool
+
+Pages opened and read were the following.
+
+• https://github.com/highwaterlabs/torch-preflight - MIT licence, last push 2026-12-14, static PyTorch code rules including a missing distributed sampler, nothing about TF_CONFIG, worker pools, torchrun arguments, Slurm or world size.
+
+• https://github.com/OrderLab/TrainCheck - traces a running PyTorch job, last push 2026-12-14, does not read job specifications.
+
+• https://github.com/lmsilva/squire - archived, checks Slurm resource requests, not roles, world size or TF_CONFIG.
+
+• https://docs.nvidia.com/aiperf/latest/kubernetes/config-validation.md - validates benchmark job files, not training topology.
+
+• https://raw.githubusercontent.com/kubeflow/training-operator/release-1.9/pkg/webhooks/tensorflow/tfjob_webhook.go - Apache-2.0, rejects a TFJob with more than one chief or master when it is submitted to a Kubernetes cluster.
+
+• https://pypi.org/project/torch-preflight/ - failed to load.
+
+The Kubeflow admission check overlaps the single chief rule for TFJob objects only, needs a live cluster, and does not compare files.
+
+SageMaker job validators were not found, and no SageMaker parser is claimed.
+
+VERDICT: PARTIAL.
+
+The tool is limited to the named gap above.

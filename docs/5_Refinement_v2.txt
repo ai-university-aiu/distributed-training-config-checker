@@ -1,0 +1,49 @@
+Repository: distributed-training-config-checker - Version 2 - 2026-12-24
+
+REFINEMENT
+
+Test driven development (TDD) means writing a failing test before the code that makes it pass.
+
+TEST PLAN
+
+• London School tests replace storage with a fake and check the conversation between the core and storage.
+
+• Chicago School tests run real readers and rules on real content and check the report.
+
+• Property tests generate many topologies and check that consistent ones pass and inconsistent ones fail.
+
+• Conformance cases are folders of arguments, expected exit code and expected output.
+
+• Emulator tests read and write through each cloud adapter against local emulators only.
+
+RISKS
+
+• False alarms from unusual launchers, answered by the policy formula and disabled rules.
+
+• Vendor formats change, so each reader is small and separate.
+
+• The code scan can miss a strategy imported under another name, which is documented.
+
+• A false pass when nothing can be checked, answered by the nothing_checked finding.
+
+GATE CHECKLIST
+
+• All tests pass with default and all features.
+
+• The linter clippy reports no warnings.
+
+• Every line of Rust has an English Readable Code comment with a Purpose clause.
+
+• No secret or email address is in the tree.
+
+CHANGE IN THIS VERSION
+
+The behavior tests and the cloud tests were run and seen to fail before the code that passes them was written.
+
+The conformance cases and schema tests were written before the schema files and were seen to fail, and their expected outputs were recorded from the program and then read by the author.
+
+A test for deeply nested block YAML passed on its first run, because the depth limit already covered it.
+
+The property and London School tests were written with the behavior tests but were first run after the first version of the code, so they were not seen to fail.
+
+Defects found by tests written after the first version and fixed: one value counted as agreement, attached Slurm short options were ignored, a mention of torchrun with no arguments could be read as a command, and text output could carry terminal control characters.

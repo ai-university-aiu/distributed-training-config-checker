@@ -1,0 +1,19 @@
+Repository: distributed-training-config-checker - Version 2 - 2026-12-24
+
+DEMONSTRATION
+
+Run these commands from the repository root after cargo build --release, with the program in target/release.
+
+• check --input conformance/inputs/tf_config_good.json --input conformance/inputs/worker_pools_short.json exits 1, because three worker addresses face two worker replicas.
+
+• check --input conformance/inputs/job_spec.json --input conformance/inputs/torchrun_one_process.sh --output_format text exits 1, with a world size failure and an idle accelerator warning.
+
+• check --input conformance/inputs/job_spec_tensorflow.json --code conformance/inputs/train_not_distributed.py exits 1, because the custom loop never distributes its dataset.
+
+• check --input conformance/inputs/tf_config_good.json --input conformance/inputs/worker_pools_good.json exits 0.
+
+• explain --input conformance/inputs/job_spec.json --input conformance/inputs/torchrun_one_process.sh --rule world_size_matches shows every fact with its source.
+
+The expected outputs are stored in the conformance folder and the test suite compares them byte for byte.
+
+The demonstration runs no training job and needs no cloud account and no accelerator.

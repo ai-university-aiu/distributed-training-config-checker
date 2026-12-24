@@ -1,0 +1,37 @@
+Repository: distributed-training-config-checker - Version 1 - 2026-12-24
+
+REFINEMENT
+
+Test driven development (TDD) means writing a failing test before the code that makes it pass.
+
+TEST PLAN
+
+• London School tests replace storage with a fake and check the conversation between the core and storage.
+
+• Chicago School tests run real readers and rules on real content and check the report.
+
+• Property tests generate many topologies and check that consistent ones pass and inconsistent ones fail.
+
+• Conformance cases are folders of arguments, expected exit code and expected output.
+
+• Emulator tests read and write through each cloud adapter against local emulators only.
+
+RISKS
+
+• False alarms from unusual launchers, answered by the policy formula and disabled rules.
+
+• Vendor formats change, so each reader is small and separate.
+
+• The code scan can miss a strategy imported under another name, which is documented.
+
+• A false pass when nothing can be checked, answered by the nothing_checked finding.
+
+GATE CHECKLIST
+
+• All tests pass with default and all features.
+
+• The linter clippy reports no warnings.
+
+• Every line of Rust has an English Readable Code comment with a Purpose clause.
+
+• No secret or email address is in the tree.
